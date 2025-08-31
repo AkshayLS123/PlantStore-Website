@@ -1,0 +1,36 @@
+.signup1{
+    height: 100vh;
+    width: 100%;
+    background-image: url(https://wallpapercave.com/wp/wp4360011.jpg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+*{
+    margin: 0;
+    padding: 0;
+
+}
+/* .inp1{
+    height: 50px;
+    width:150px;
+    border-end-end-radius: 5px;
+    border-radius: 15px;
+    font-size: 18px;
+
+} */
+
+.inputs{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    width: 350px;
+    background-image:url("https://wallpapercave.com/wp/wp4360011.jpg");
+    border: 1px solid black;
+    box-shadow: 0 0 10px rgb(8, 224, 8);
+    border-radius: 15px;
+}

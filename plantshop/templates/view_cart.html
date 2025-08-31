@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .b {
+            text-align: center;
+            color: #333;
+        }
+
+        .box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        ul li:last-child {
+            border: none;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        .b2 {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        form {
+            display: inline;
+        }
+
+        button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="b">YOUR CART</h1>
+    <div class="box">  
+        <ul>
+            {% for cart_item in cart_items %}
+                <li>
+                    
+                    <p>Cart item name: {{ cart_item.name }}</p>  
+                    <p>Cart item price: ${{ cart_item.price }}</p>  
+                    <p>Cart item quantity: {{ cart_item.quantity }}</p>
+                    <form action="{% url 'remove_from_cart' cart_item.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                    <a href="{% url 'order_details' %}" class="b2">Proceed to Order</a>
+                
+                </li>
+            {% empty %}
+                <li>Your cart is empty.</li>
+            {% endfor %}
+        </ul>
+        
+    </div>
+</body>
+</html>

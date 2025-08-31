@@ -1,0 +1,6 @@
+{% if item_name %}
+        <p>{{ item_name }} has been removed from your cart.</p>
+    {% else %}
+        <p>Item has been removed from your cart.</p>
+    {% endif %}
+    <a href="{% url 'view_cart' %}">Return to Cart</a>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2>change password</h2>
+        <form method ="POST" action="{% url 'change' %}" class="form-container">
+            {% csrf_token %}
+            <div class="row">
+                <label for="">corrent password</label>
+                <input type="text" name="cpassword">
+            </div>
+            <div class="row">
+                <label for="">new password</label>
+                <input type="text" name="npassword">
+            </div>
+            <div class="row">
+            <button type="submit">Change Password</button>
+            </div>
+        </form>
+
+    </div>
+    {% endblock %}
+</body>
+</html>

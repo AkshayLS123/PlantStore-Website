@@ -1,0 +1,16 @@
+.box {
+    padding: 30px;  /* Increased padding for bigger size */
+    background-image: linear-gradient(green, greenyellow);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 350px;   /* Set a fixed width */
+    height: auto;   /* Auto height based on content */
+
+    /* Positioning in corner */
+    position: absolute;
+    top: 50px;    /* Distance from top */
+    right: 50px;  /* Distance from right */
+}
